@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Trading Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login/Register Section -->
+        <div id="auth-section" class="auth-container">
+            <div class="auth-box">
+                <h1>Stock Trading Platform</h1>
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">Login</button>
+                    <button class="tab-btn" data-tab="register">Register</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-mobile">Mobile Number</label>
+                        <input type="tel" id="login-mobile" required pattern="[0-9]{10}">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-mobile">Mobile Number</label>
+                        <input type="tel" id="register-mobile" required pattern="[0-9]{10}">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-balance">Initial Balance ($)</label>
+                        <input type="number" id="register-balance" required min="1000" value="10000">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+                
+                <div id="auth-error" class="error-message"></div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div id="dashboard-section" class="dashboard-container hidden">
+            <header class="dashboard-header">
+                <h1>Stock Trading Platform</h1>
+                <div class="user-info">
+                    <span id="current-user-name"></span>
+                    <span id="current-user-balance" class="balance"></span>
+                </div>
+                <div class="header-actions">
+                    <button id="switch-user-btn" class="btn btn-secondary">Switch User</button>
+                    <button id="logout-btn" class="btn btn-danger">Logout</button>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <!-- Market Data Section -->
+                <section class="market-section">
+                    <h2>Market Data</h2>
+                    <div class="market-controls">
+                        <button id="refresh-market-btn" class="btn btn-primary">Refresh Market</button>
+                        <button id="toggle-simulation-btn" class="btn btn-secondary">Start Simulation</button>
+                    </div>
+                    <div id="market-data" class="market-grid"></div>
+                </section>
+
+                <!-- Trading Section -->
+                <section class="trading-section">
+                    <h2>Trade Stock</h2>
+                    <div class="trade-form">
+                        <div class="form-group">
+                            <label for="trade-stock">Select Stock</label>
+                            <select id="trade-stock" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="trade-quantity">Quantity</label>
+                            <input type="number" id="trade-quantity" required min="1" value="1">
+                        </div>
+                        <div class="trade-actions">
+                            <button id="buy-btn" class="btn btn-success">Buy</button>
+                            <button id="sell-btn" class="btn btn-danger">Sell</button>
+                        </div>
+                    </div>
+                    <div id="trade-message" class="trade-message"></div>
+                </section>
+
+                <!-- Portfolio Section -->
+                <section class="portfolio-section">
+                    <h2>Portfolio</h2>
+                    <div class="portfolio-summary">
+                        <div class="summary-card">
+                            <h3>Total Value</h3>
+                            <p id="portfolio-total-value">$0.00</p>
+                        </div>
+                        <div class="summary-card">
+                            <h3>Total Profit/Loss</h3>
+                            <p id="portfolio-profit-loss">$0.00</p>
+                        </div>
+                        <div class="summary-card">
+                            <h3>Cash Balance</h3>
+                            <p id="portfolio-cash-balance">$0.00</p>
+                        </div>
+                    </div>
+                    <div id="portfolio-holdings" class="portfolio-grid"></div>
+                </section>
+
+                <!-- Transaction History Section -->
+                <section class="transactions-section">
+                    <h2>Transaction History</h2>
+                    <div id="transaction-history" class="transaction-list"></div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Switch User Modal -->
+        <div id="switch-user-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Select User</h2>
+                <div id="user-list" class="user-list"></div>
+                <button id="close-modal-btn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
